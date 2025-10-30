@@ -1,11 +1,41 @@
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, HostListener } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-header',
-  imports: [],
-  templateUrl: './header.html',
-  styleUrl: './header.css',
+    selector: 'app-header',
+    imports: [CommonModule],
+    templateUrl: './header.html',
+    styleUrl: './header.css',
 })
 export class Header {
+    @HostListener('window:resize', ['$event'])
+    getScreenSize(event?){
+        this.screenWidth = window.innerWidth;
+    }
+    
+    public subRoute: Subscription;
+    
+    public screenWidth: number;
+    
+    constructor(private router: Router) { }
+    
+    currentPage: string = "";
+    
+    ngOnInit(): void {
+        this.subRoute = this.router.events.subscribe((event)=>{
+            if(event instanceof NavigationEnd){
+                this.currentPage = event.url
+            }
+        })
+    }
+    
+    headerNav(page: string){
+        this.router.navigate([page])
+    }
 
+    resetData(){
+        // not implemented
+    }
 }
