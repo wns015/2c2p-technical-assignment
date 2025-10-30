@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FileUploadModel } from '../../shared/models/file-upload.model';
 import { FileUploadService } from '../../shared/services/file-upload.service';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { AlertDialog } from '../../shared/dialogs/alert-dialog/alert-dialog';
@@ -18,7 +17,6 @@ export class FileUpload {
         private fileUploadService: FileUploadService, private dialog: MatDialog
     ) {}
 
-    uploadModel: FileUploadModel;
     isLoading: boolean = false;
     
     allowedExtensions: string[] = ['.csv', '.xml'];
@@ -65,15 +63,13 @@ export class FileUpload {
 
         this.selectedFileName = file.name;
 
-        this.uploadModel.file = file;
-        this.uploadModel.fileName = this.selectedFileName;
-        this.uploadModel.extension = extension;
+        this.fileSelected = file;
     }
 
     async uploadFile() {
         this.isLoading = true;
 
-        this.fileUploadService.uploadInvoiceFile(this.uploadModel).subscribe((res) => {
+        this.fileUploadService.uploadInvoiceFile(this.fileSelected).subscribe((res) => {
             if (res.data) {
                 //do something
             }

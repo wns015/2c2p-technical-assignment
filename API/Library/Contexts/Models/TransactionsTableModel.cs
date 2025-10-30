@@ -3,10 +3,14 @@
 namespace Library.Contexts.Models
 {
     [Table("Transactions")]
-    public class TransactionsTableModel
+    public class TransactionsTableModel : BaseModel
     {
         [Column("TransactionId")]
         public string TransactionId { get; set; }
+
+        [Column("FileUploadHistoryFK")]
+        [ForeignKey("FileUploadHistory")]
+        public Guid FileUploadHistoryFK { get; set; }
 
         [Column("Amount")]
         public decimal Amount { get; set; }
@@ -24,5 +28,6 @@ namespace Library.Contexts.Models
 
         public virtual CurrenciesTableModel Currencies { get; set; }
         public virtual StatusCodesTableModel StatusCodes { get; set; }
+        public virtual FileUploadHistoryTableModel FileUploadHistory { get; set; }
     }
 }

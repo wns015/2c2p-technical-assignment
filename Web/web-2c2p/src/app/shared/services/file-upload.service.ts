@@ -1,6 +1,5 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { FileUploadModel } from "../models/file-upload.model";
 import { Observable } from "rxjs";
 
 
@@ -12,7 +11,10 @@ export class FileUploadService {
 
     private uploadEndpoint = "" //implement api endpoint
 
-    public uploadInvoiceFile(model: FileUploadModel) : Observable<any> {
-        return this.http.post(this.uploadEndpoint, model);
+    public uploadInvoiceFile(file: File) : Observable<any> {
+        const formData = new FormData();
+
+        formData.append('file', file, file.name)
+        return this.http.post(this.uploadEndpoint, formData);
     }
 }
