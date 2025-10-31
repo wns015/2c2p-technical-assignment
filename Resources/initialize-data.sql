@@ -5,7 +5,7 @@ INSERT INTO [StatusCodes] ([Status], [StatusCode], [IsActive]) VALUES
     ('Finished', 'D', '1'),
     ('Done', 'D', '1');
 
-INSERT INTO [Currency] ([Name], [Code], [IsActive]) VALUES
+INSERT INTO [Currencies] ([Name], [Code], [IsActive]) VALUES
     ('Afghani', 'AFN', '1'),
     ('Euro', 'EUR', '1'),
     ('Lek', 'ALL', '1'),

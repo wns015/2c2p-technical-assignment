@@ -1,10 +1,5 @@
 ﻿using Library.Exceptions.Responses;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Library.Exceptions
 {
@@ -17,6 +12,11 @@ namespace Library.Exceptions
         public string GetErrorCode()
         {
             return ExceptionCodes.InvalidFileCode;
+        }
+
+        public string GetErrorResponse()
+        {
+            return ExceptionResponse.InvalidFileException;
         }
 
         public HttpStatusCode GetHttpStatusCode()

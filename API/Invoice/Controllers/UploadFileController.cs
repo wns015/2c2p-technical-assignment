@@ -1,8 +1,11 @@
-﻿using Invoice.Models;
-using Invoice.Services.Interfaces;
+﻿using Invoice.Services.Interfaces;
 using Library.Controllers;
+using Library.Exceptions;
+using Library.Exceptions.Responses;
+using Library.Logs;
 using Library.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 
 namespace Invoice.Controllers
 {
@@ -20,7 +23,25 @@ namespace Invoice.Controllers
         [HttpPost, Route("upload")]
         public async Task<Response<string>> UploadFile(IFormFile file)
         {
-            return Response(await uploadService.UploadFile(file)).Success();
+            try
+            {
+                return Response(await uploadService.UploadFile(file)).Success();
+            }
+            catch (InvalidFileException ex) 
+            {
+                return Response(ex.Message).Is(ex.GetErrorCode(), ex.GetErrorResponse());
+            }
+            catch (Exception ex)
+            {
+                GlobalLoggingHandler.Logging.Error($"[UploadFileController] [UploadFile] | {ex}");
+                return Response(ex.Message).Is(ExceptionCodes.SystemErrorCode, ExceptionResponse.SystemError);
+            }
+        }
+
+        [HttpGet, Route("test")]
+        public Response<string> Test()
+        {
+            return Response("test success").Success();
         }
     }
 }

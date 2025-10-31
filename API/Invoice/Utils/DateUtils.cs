@@ -6,14 +6,14 @@ namespace Invoice.Utils
     {
         public static bool ParseTransactionDateCsv(string transactionDate, out DateTime txnDate)
         {
-            string format = "yyyy/MM/dd hh:mm:ss";
+            string format = "dd/MM/yyyy HH:mm:ss";
 
             return DateTime.TryParseExact(transactionDate, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out txnDate);
         }
 
         public static bool ParseTransactionDateXml(string transactionDate, out DateTime txnDate)
         {
-            string format = "yyyy/MM/ddThh:mm:ss";
+            string format = "yyyy-MM-ddTHH:mm:ss";
 
             return DateTime.TryParseExact(transactionDate, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out txnDate);
         }

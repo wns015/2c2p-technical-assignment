@@ -7,11 +7,8 @@ using Library.Repositories;
 using CsvHelper;
 using CsvHelper.Configuration;
 using System.Globalization;
-using Microsoft.IdentityModel.Tokens;
 using Invoice.Utils;
-using System.ComponentModel;
 using System.Xml.Linq;
-using System.Reflection;
 
 namespace Invoice.Services
 {
@@ -49,7 +46,7 @@ namespace Invoice.Services
                 throw new InvalidFileException("No file was uploaded");
             }
 
-            var uploadedFile = fileHistoryRepository.Find(p => p.FileName == file.FileName);
+            var uploadedFile = fileHistoryRepository.Find(p => p.FileName == file.FileName && p.IsActive);
 
             if (uploadedFile != null)
             {
@@ -91,14 +88,11 @@ namespace Invoice.Services
             catch (Exception ex) when (ex is not InvalidFileException)
             {
                 GlobalLoggingHandler.Logging.Error($"[{serviceName}] [UploadFile] | {ex.Message}");
-                throw new SystemException(ex.Message);
+                throw new Exception(ex.Message);
             }
-
-            var uploadFileGuid = new Guid();
 
             var fileUploadRecord = new FileUploadHistoryTableModel
             {
-                Id = uploadFileGuid,
                 FileName = file.FileName,
                 IsActive = true,
                 CreateDate = DateTime.Now
@@ -106,13 +100,15 @@ namespace Invoice.Services
 
             GlobalLoggingHandler.Logging.Info($"[{serviceName}] [UploadFile] | Insert File Upload History");
             fileHistoryRepository.Add(fileUploadRecord);
-            fileHistoryRepository.SaveChanges();
+            await fileHistoryRepository.SaveChangesAsync();
+
+            var uploadFileGuid = fileHistoryRepository.Find(p => p.FileName == file.FileName && p.IsActive).Id;
 
             var tableData = ConvertToTable(data, uploadFileGuid);
 
             GlobalLoggingHandler.Logging.Info($"[{serviceName}] [UploadFile] | Insert Transaction records");
             transactionsRepository.AddRange(tableData);
-            transactionsRepository.SaveChanges();
+            await transactionsRepository.SaveChangesAsync();
 
             return "success";
         }
@@ -125,6 +121,7 @@ namespace Invoice.Services
             {
                 HasHeaderRecord = false,
                 IgnoreBlankLines = true,
+                TrimOptions = TrimOptions.Trim
             };
 
             using var reader = new StreamReader(filestream);
@@ -143,13 +140,14 @@ namespace Invoice.Services
                 {
                     GlobalLoggingHandler.Logging.Warn($"[{serviceName}] [ProcessCsvData] | Incomplete data found at item {rowNumber}");
                     hasInvalidData = true;
+                    rowNumber++;
                     continue;
                 }
 
-                if (!ValidateTransactionId(rawRecord[0], rowNumber, methodName) || !ValidateAmount(rawRecord[1], rowNumber, methodName) || !ValidateCurrencyCode(rawRecord[2], rowNumber, methodName)
-                        || !ValidateTransactionDate(rawRecord[3], rowNumber, methodName) || !ValidateStatus(rawRecord[4], rowNumber, methodName))
+                if (!ValidateFields(rawRecord, rowNumber, methodName))
                 {
                     hasInvalidData = true;
+                    rowNumber++;
                     continue;
                 }
 
@@ -194,7 +192,7 @@ namespace Invoice.Services
 
             int itemNumber = 1;
             var hasInvalidData = false;
-            foreach (var dataItem in root.Elements("Transactions"))
+            foreach (var dataItem in root.Elements("Transaction"))
             {
                 var hasMissingElements = false;
                 var id = dataItem.Attribute("id");
@@ -230,18 +228,20 @@ namespace Invoice.Services
                 if (hasMissingElements)
                 {
                     hasInvalidData = true;
+                    itemNumber++;
                     continue;
                 }
 
-                if (!ValidateTransactionId(id.Value, itemNumber, methodName) || !ValidateAmount(amountElement.Value, itemNumber, methodName) 
-                    || !ValidateCurrencyCode(currencyCodeElement.Value, itemNumber, methodName) || !ValidateTransactionDate(transactionDateElement.Value, itemNumber, methodName)
-                    || !ValidateStatus(statusElement.Value, itemNumber, methodName))
+                string[] elementData = [id.Value, amountElement.Value, currencyCodeElement.Value, transactionDateElement.Value, statusElement.Value];
+
+                if (!ValidateFields(elementData, itemNumber, methodName, false))
                 {
                     hasInvalidData = true;
+                    itemNumber++;
                     continue;
                 }
 
-                DateUtils.ParseTransactionDateCsv(transactionDateElement.Value, out DateTime txnDate);
+                DateUtils.ParseTransactionDateXml(transactionDateElement.Value, out DateTime txnDate);
 
                 var record = new UploadDataModel
                 {
@@ -266,11 +266,22 @@ namespace Invoice.Services
             return records;
         }
 
+        private bool ValidateFields(string[] data, int item, string methodName, bool isCsv = true)
+        {
+            var validTxnId = ValidateTransactionId(data[0], item, methodName);
+            var validAmount = ValidateAmount(data[1], item, methodName);
+            var validCurrency = ValidateCurrencyCode(data[2], item, methodName);
+            var validTxnDate = ValidateTransactionDate(data[3], item, methodName, isCsv);
+            var validStatus = ValidateStatus(data[4], item, methodName);
+
+            return (validTxnDate && validAmount && validCurrency && validTxnDate && validStatus);
+        }
+
         private bool ValidateTransactionId(string transactionId, int item, string methodName)
         {
             var result = true;
 
-            if (transactionId.Length > 50 || transactionId.Length == 0)
+            if (string.IsNullOrWhiteSpace(transactionId) || transactionId.Length > 50)
             {
                 GlobalLoggingHandler.Logging.Warn($"[{serviceName}] [{methodName}] | Invalid TransactionId found at item {item}");
                 result = false;
@@ -283,7 +294,7 @@ namespace Invoice.Services
         {
             var result = true;
 
-            if (!decimal.TryParse(amount, out decimal decimalAmount))
+            if (string.IsNullOrWhiteSpace(amount) || !decimal.TryParse(amount, out decimal decimalAmount))
             {
                 GlobalLoggingHandler.Logging.Warn($"[{serviceName}] [{methodName}] | Invalid Amount found at item {item}");
                 result = false;
@@ -335,7 +346,7 @@ namespace Invoice.Services
         {
             var result = true;
 
-            if (!validStatuses.Contains(status))
+            if (!validStatuses.Contains(status.ToLowerInvariant()))
             {
                 GlobalLoggingHandler.Logging.Warn($"[{serviceName}] [{methodName}] | Invalid Status found at item {item}");
                 result = false;
@@ -361,7 +372,8 @@ namespace Invoice.Services
                     CurrencyFK = currencyCode,
                     TransactionDate = record.TransactionDate,
                     StatusFK = statusCode,
-                    FileUploadHistoryFK = uploadFileGuid
+                    FileUploadHistoryFK = uploadFileGuid,
+                    IsActive = true
                 };
                 result.Add(txn);
             }
