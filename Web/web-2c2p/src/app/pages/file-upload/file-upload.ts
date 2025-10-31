@@ -72,14 +72,12 @@ export class FileUpload {
         this.fileUploadService.uploadInvoiceFile(this.fileSelected).subscribe((res) => {
             this.dialogConfig.data.message = res.data
             this.dialogConfig.data.isError = res.status === "0" ? false : true;
-            const dialogRef = this.dialog.open(AlertDialog, this.dialogConfig);
-            this.isLoading = false;
         }, (error) => {
             this.dialogConfig.data.isError = true;
             console.log(error)
             this.dialogConfig.data.message = error.message;
-            const dialogRef = this.dialog.open(AlertDialog, this.dialogConfig);
-            this.isLoading = false;
         })
+        const dialogRef = this.dialog.open(AlertDialog, this.dialogConfig);
+        this.isLoading = false;
     }
 }
