@@ -5,7 +5,6 @@ using Library.Exceptions.Responses;
 using Library.Logs;
 using Library.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Net;
 
 namespace Invoice.Controllers
 {

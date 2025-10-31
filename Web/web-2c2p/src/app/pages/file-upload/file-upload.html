@@ -1,33 +1,28 @@
 <div class="container mt-5">
     <div class="row justify-content-center">
-        <div class="col-6">
+        <div class="col-4">
             <div class="row">
-                <h4>Upload a File</h4>
+                <h2>Upload a File</h2>
             </div>
-            <div class="row">
+            <div class="row mt-3">
                 <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none;">
-                <button class="upload-btn" (click)="fileInput.click()">Select File</button>
+                <button class="btn btn-primary" (click)="fileInput.click()">Select File</button>
                 @if (selectedFileName) {
-                    <div class="file-name">
-                        Selected: {{ selectedFileName }}
+                    <div class="file-name mt-3">
+                        Selected: <strong>{{ selectedFileName }}</strong>
                     </div>
                 }
                 @if (errorMessage) {
-                    <div class="error-message">
+                    <div class="error-message mt-3">
                         {{ errorMessage }}
                     </div>
                 }
             </div>
-            <div class="row">
+            <div class="row mt-3">
                 @if (selectedFileName && !errorMessage) {
                     <div class="col-12 text-center">
-                        <button (click)="uploadFile()" [disabled]="isLoading">
-                            @if (!isLoading) {
-                                <span>Upload File</span>
-                            }
-                            @if (isLoading) {
-                                <span>Uploading...</span>
-                            }
+                        <button class="btn btn-secondary" (click)="uploadFile()" [disabled]="isLoading">
+                            {{ isLoading ? "Uploading..." : "Upload File"}}
                         </button>
                     </div>
                 }
