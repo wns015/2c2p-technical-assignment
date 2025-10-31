@@ -74,7 +74,6 @@ export class FileUpload {
             this.dialogConfig.data.isError = res.status === "0" ? false : true;
         }, (error) => {
             this.dialogConfig.data.isError = true;
-            console.log(error)
             this.dialogConfig.data.message = error.message;
         })
         const dialogRef = this.dialog.open(AlertDialog, this.dialogConfig);

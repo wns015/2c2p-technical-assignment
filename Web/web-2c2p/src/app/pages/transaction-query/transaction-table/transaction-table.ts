@@ -2,11 +2,11 @@ import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { TransactionModel } from '../../../shared/models/transaction-query.model';
-import { MatSort } from '@angular/material/sort';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 
 @Component({
   selector: 'app-transaction-table',
-  imports: [MatTableModule, MatPaginatorModule],
+  imports: [MatTableModule, MatPaginatorModule, MatSortModule],
   templateUrl: './transaction-table.html',
   styleUrl: './transaction-table.css',
 })
@@ -18,7 +18,7 @@ export class TransactionTable implements OnChanges{
     dataSource: MatTableDataSource<TransactionModel>;
 
     ngOnChanges(changes: SimpleChanges): void {
-        if(changes['hasGenerated']) {
+        if(changes['hasGenerated'] || changes['transactionData']) {
             if(this.hasGenerated) {
                 this.dataSource = new MatTableDataSource<TransactionModel>(this.transactionData);
                 this.dataSource.paginator = this.paginator;
@@ -29,6 +29,8 @@ export class TransactionTable implements OnChanges{
 
         if(this.transactionData && this.transactionData.length > 0) {
             this.noData = false;
+        } else {
+            this.noData = true;
         }
     }
 
@@ -38,8 +40,8 @@ export class TransactionTable implements OnChanges{
     @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
 
     public displayColumns = [
-        'Id',
-        'Payment',
-        'Status'
+        'transactionId',
+        'transactionAmount',
+        'transactionStatus'
     ]
 }

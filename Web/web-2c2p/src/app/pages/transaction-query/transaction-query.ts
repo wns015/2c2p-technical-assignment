@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
-import { TransactionQueryRequestModel, TransactionQueryResponseModel } from '../../shared/models/transaction-query.model';
+import { TransactionModel, TransactionQueryRequestModel } from '../../shared/models/transaction-query.model';
 import { MatInputModule } from '@angular/material/input';
 import { TransactionTable } from "./transaction-table/transaction-table";
 import { TransactionQueryService } from '../../shared/services/transaction-query.service';
@@ -23,8 +23,7 @@ export class TransactionQuery implements OnInit{
     constructor(private txnService: TransactionQueryService, private dialog: MatDialog) {}
 
     ngOnInit(): void {
-        this.currencyCodeList = this.txnService.getCurrencyCodeList();
-        this.statusCodeList = this.txnService.getStatusCodeList();
+        this.loadConfiguration();
     }
 
     private dialogConfig: MatDialogConfig = {
@@ -37,11 +36,11 @@ export class TransactionQuery implements OnInit{
     isLoading: boolean = false;
 
     currencyCodeList: string[] = ["USD","THB","JPY"];
-    statusCodeList: string[] = ["A","B","C"];
+    statusCodeList: string[] = [];
 
     hasGenerated: boolean = false;
 
-    response: TransactionQueryResponseModel = new TransactionQueryResponseModel();
+    response: TransactionModel[] = [];
 
     requestModel: TransactionQueryRequestModel = new TransactionQueryRequestModel();
 
@@ -54,12 +53,26 @@ export class TransactionQuery implements OnInit{
         this.txnService.queryTransactions(this.requestModel).subscribe((res) =>{
             if(res.status === "0") {
                 this.response = res.data;
+                this.hasGenerated = true;
             } else {
                 this.dialogConfig.data.message = res.data;
                 this.dialogConfig.data.isError = true;
-                const dialogRef = this.dialog.open(AlertDialog, this.dialogConfig)
+                const dialogRef = this.dialog.open(AlertDialog, this.dialogConfig);
             }
-        })
+        });
         this.isLoading = false;
+    }
+
+    loadConfiguration() {
+        this.txnService.loadConfigs().subscribe((res) => {
+            if(res.status === '0') {
+                this.currencyCodeList = res.data.currencyCodeList;
+                this.statusCodeList = res.data.statusCodeList;
+            } else {
+                this.dialogConfig.data.message = res.data;
+                this.dialogConfig.data.isError = true;
+                const dialogRef = this.dialog.open(AlertDialog, this.dialogConfig);
+            }
+        });
     }
 }
