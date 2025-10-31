@@ -38,10 +38,17 @@ namespace Invoice.Controllers
             }
         }
 
-        [HttpGet, Route("test")]
-        public Response<string> Test()
+        [HttpGet, Route("reset")]
+        public async Task<Response<string>> Reset()
         {
-            return Response("test success").Success();
+            try
+            {
+                return Response(await uploadService.ResetData()).Success();
+            }
+            catch (Exception ex)
+            {
+                return Response(ex.Message).Is(ExceptionCodes.SystemErrorCode, ExceptionResponse.SystemError);
+            }
         }
     }
 }

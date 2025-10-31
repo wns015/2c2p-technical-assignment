@@ -16,7 +16,7 @@
                 </ul>
 
                 <div class="d-flex">
-                    <button class="btn btn-danger" type="button" (click)="resetData()">Reset Data</button>
+                    <button class="btn btn-danger" type="button" (click)="resetData()" [disabled]="isResetting">{{isResetting ? "Resetting..." : "Reset Data"}}</button>
                 </div>
             </div>
         </div>

@@ -9,6 +9,7 @@ using CsvHelper.Configuration;
 using System.Globalization;
 using Invoice.Utils;
 using System.Xml.Linq;
+using Microsoft.EntityFrameworkCore;
 
 namespace Invoice.Services
 {
@@ -110,8 +111,30 @@ namespace Invoice.Services
             transactionsRepository.AddRange(tableData);
             await transactionsRepository.SaveChangesAsync();
 
-            return "success";
+            return "File was imported successfully";
         }
+
+        public async Task<string> ResetData()
+        {
+            GlobalLoggingHandler.Logging.Info($"[{serviceName}] [ResetData] | Begin resetting data");
+            try
+            {
+                var activeFileHistory = fileHistoryRepository.FindAll(p => p.IsActive);
+                await activeFileHistory.ExecuteUpdateAsync(setters => setters.SetProperty(p => p.IsActive, false));
+
+                var activeTransactions = transactionsRepository.FindAll(p => p.IsActive);
+                await activeTransactions.ExecuteUpdateAsync(setters => setters.SetProperty(p => p.IsActive, false));
+            }
+            catch (Exception ex)
+            {
+                GlobalLoggingHandler.Logging.Error($"[{serviceName}] [ResetData] | {ex}");
+                throw new Exception("Error updating database records");
+            }
+
+            GlobalLoggingHandler.Logging.Info($"[{serviceName}] [ResetData] | End of reset data");
+            return "Reset data successfully";
+        }
+
         private async Task<List<UploadDataModel>> ProcessCsvDataAsync(Stream filestream)
         {
             string methodName = "ProcessCsvDataAsync";
