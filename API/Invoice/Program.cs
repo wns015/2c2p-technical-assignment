@@ -21,6 +21,7 @@ builder.Services.AddScoped<IRepository<TransactionsTableModel>, Repository<Trans
 builder.Services.AddScoped<IRepository<FileUploadHistoryTableModel>, Repository<FileUploadHistoryTableModel>>();
 builder.Services.AddScoped<IRepository<CurrenciesTableModel>, Repository<CurrenciesTableModel>>();
 builder.Services.AddScoped<IRepository<StatusCodesTableModel>, Repository<StatusCodesTableModel>>();
+builder.Services.AddScoped<ITransactionQueryService, TransactionQueryService>();
 
 builder.Services.AddCors(options =>
 {
