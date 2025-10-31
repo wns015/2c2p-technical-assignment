@@ -14,7 +14,7 @@ namespace Library.Logs
     {
         private static GlobalLoggingHandler logger;
         private static bool isServiceRestart = false;
-        private static NameValueCollection section = (NameValueCollection)ConfigurationManager.GetSection("TSFLog");
+        private static NameValueCollection section = (NameValueCollection)ConfigurationManager.GetSection("TCTPLog");
         private static string formatDate = "yyyy-MM-dd";
         private static string formatDateTime = "yyyy-MM-dd_HHmm";
 
@@ -113,7 +113,7 @@ namespace Library.Logs
 
         private void NLogConfiguration(string callerProjectName)
         {
-            string directory = section?["Path"] ?? "C:/30SecondsToFly/logs";
+            string directory = section?["Path"] ?? "C:/2c2p-assignment/logs";
 
             if (isServiceRestart)
             {
@@ -178,7 +178,7 @@ namespace Library.Logs
 
         private void MoveLogFile(string directory, string callerProjectName)
         {
-            string[] files = Directory.GetFiles(section?["Path"] ?? "C:/30SecondsToFly/logs");
+            string[] files = Directory.GetFiles(section?["Path"] ?? "C:/2c2p-assignment/logs");
             foreach (string file in files)
             {
                 FileInfo fi = new FileInfo(file);
@@ -224,7 +224,7 @@ namespace Library.Logs
                         fi.Delete();
                 }
 
-                files = Directory.GetFiles(section?["Path"] ?? "C:/30SecondsToFly/logs");
+                files = Directory.GetFiles(section?["Path"] ?? "C:/2c2p-assignment/logs");
                 foreach (string file in files)
                 {
                     FileInfo fi = new FileInfo(file);

@@ -14,6 +14,11 @@ namespace Library.Exceptions
             return ExceptionCodes.InvalidParameterCode;
         }
 
+        public string GetErrorResponse()
+        {
+            return ExceptionResponse.InvalidParameterException;
+        }
+
         public HttpStatusCode GetHttpStatusCode()
         {
             return HttpStatusCode.BadRequest;

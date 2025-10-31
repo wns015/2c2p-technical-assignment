@@ -1,0 +1,97 @@
+<Transactions>
+	<Transaction id="">
+		<TransactionDate>2019-1-23T13:45:10</TransactionDate>
+		<PaymentDetails>
+			<Amount>200.00</Amount>
+			<CurrencyCode>USD</CurrencyCode>
+		</PaymentDetails>
+		<Status>Done</Status>
+	</Transaction>
+	<Transaction id="Inv00002">
+		<TransactionDate>2019-01-24T16:09:15</TransactionDate>
+		<PaymentDetails>
+			<Amount>10000.00</Amount>
+			<CurrencyCode>ER</CurrencyCode>
+		</PaymentDetails>
+		<Status>Rejected</Status>
+	</Transaction>
+	<Transaction id="Inv00003">
+    <PaymentDetails>
+      <Amount>450.00</Amount>
+      <CurrencyCode>EUR</CurrencyCode>
+    </PaymentDetails>
+    <Status>Done</Status>
+  </Transaction>
+  <Transaction id="Inv00004">
+    <TransactionDate>2023-05-28T08:15:42</TransactionDate>
+    <PaymentDetails>
+      <Amount>2150.75</Amount>
+      <CurrencyCode>GBP</CurrencyCode>
+    </PaymentDetails>
+    <Status>Rejected</Status>
+  </Transaction>
+  <Transaction id="Inv00005">
+    <TransactionDate>2024-01-02T14:22:01</TransactionDate>
+    <PaymentDetails>
+      <Amount>15000.00</Amount>
+      <CurrencyCode>JPY</CurrencyCode>
+    </PaymentDetails>
+    <Status>Pending</Status>
+  </Transaction>
+  <Transaction id="Inv00006">
+    <TransactionDate>2024-07-19T11:55:30</TransactionDate>
+    <PaymentDetails>
+      <Amount>720.00</Amount>
+      <CurrencyCode>AUD</CurrencyCode>
+    </PaymentDetails>
+    <Status>Done</Status>
+  </Transaction>
+  <Transaction id="Inv00007">
+    <TransactionDate>2024-11-30T20:05:10</TransactionDate>
+    <PaymentDetails>
+      <Amount>3400.50k</Amount>
+      <CurrencyCode>CAD</CurrencyCode>
+    </PaymentDetails>
+    <Status>Done</Status>
+  </Transaction>
+  <Transaction id="Inv00008">
+    <TransactionDate>2025-02-10T09:12:19</TransactionDate>
+    <PaymentDetails>
+      <Amount>50.25</Amount>
+      <CurrencyCode>CHF</CurrencyCode>
+    </PaymentDetails>
+    <Status>Rejected</Status>
+  </Transaction>
+  <Transaction id="Inv00009">
+    <TransactionDate>2025-04-22T18:45:00</TransactionDate>
+    <PaymentDetails>
+      <Amount>1800.00</Amount>
+      <CurrencyCode>THB</CurrencyCode>
+    </PaymentDetails>
+    <Status>Pending</Status>
+  </Transaction>
+  <Transaction id="Inv00010">
+    <TransactionDate>2025-06-05T13:00:27</TransactionDate>
+    <PaymentDetails>
+      <Amount>5200.00</Amount>
+      <CurrencyCode>SGD</CurrencyCode>
+    </PaymentDetails>
+    <Status>Done</Status>
+  </Transaction>
+  <Transaction id="Inv00011">
+    <TransactionDate>2025-09-14T16:32:55</TransactionDate>
+    <PaymentDetails>
+      <Amount>210.00</Amount>
+      <CurrencyCode>NZD</CurrencyCode>
+    </PaymentDetails>
+    <Status>Rejected</Status>
+  </Transaction>
+  <Transaction id="Inv00012">
+    <TransactionDate>2025-10-31T23:59:01</TransactionDate>
+    <PaymentDetails>
+      <Amount>99.99</Amount>
+      <CurrencyCode>USD</CurrencyCode>
+    </PaymentDetails>
+    <Status>Done</Status>
+  </Transaction>
+</Transactions>

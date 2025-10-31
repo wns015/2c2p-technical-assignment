@@ -10,5 +10,6 @@ namespace Library.Contexts
         public virtual DbSet<StatusCodesTableModel> statusCodesTableModels { get; set; }
         public virtual DbSet<CurrenciesTableModel> currenciesTableModels { get; set; }
         public virtual DbSet<TransactionsTableModel> transactionsTableModels { get; set; }
+        public virtual DbSet<FileUploadHistoryTableModel> fileUploadHistoryTableModels { get; set;}
     }
 }

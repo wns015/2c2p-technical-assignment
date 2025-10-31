@@ -1,11 +1,11 @@
 INSERT INTO [StatusCodes] ([Status], [StatusCode], [IsActive]) VALUES
     ('Approved', 'A', '1'),
     ('Failed', 'R', '1'),
-    ('Rejeccted', 'R', '1'),
+    ('Rejected', 'R', '1'),
     ('Finished', 'D', '1'),
     ('Done', 'D', '1');
 
-INSERT INTO [Currency] ([Name], [Code], [IsActive]) VALUES
+INSERT INTO [Currencies] ([Name], [Code], [IsActive]) VALUES
     ('Afghani', 'AFN', '1'),
     ('Euro', 'EUR', '1'),
     ('Lek', 'ALL', '1'),
@@ -154,7 +154,7 @@ INSERT INTO [Currency] ([Name], [Code], [IsActive]) VALUES
     ('Somoni', 'TJS', '1'),
     ('Tanzanian Shilling', 'TZS', '1'),
     ('Baht', 'THB', '1'),
-    ('Pa’anga', 'TOP', '1'),
+    ('Pa anga', 'TOP', '1'),
     ('Trinidad and Tobago Dollar', 'TTD', '1'),
     ('Tunisian Dinar', 'TND', '1'),
     ('Turkish Lira', 'TRY', '1'),
@@ -168,7 +168,7 @@ INSERT INTO [Currency] ([Name], [Code], [IsActive]) VALUES
     ('Unidad Previsional', 'UYW', '1'),
     ('Uzbekistan Sum', 'UZS', '1'),
     ('Vatu', 'VUV', '1'),
-    ('Bolívar Soberano', 'VES', '1'),
+    ('Bol var Soberano', 'VES', '1'),
     ('Dong', 'VND', '1'),
     ('Yemeni Rial', 'YER', '1'),
     ('Zambian Kwacha', 'ZMW', '1'),

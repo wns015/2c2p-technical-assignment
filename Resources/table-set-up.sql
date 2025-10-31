@@ -5,7 +5,7 @@ IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_CATALOG = '2C
 	BEGIN
 		CREATE TABLE [Transactions](
 			[Id] [uniqueidentifier] NOT NULL,
-			[FileName] [nvarchar](150) NOT NULL,
+			[FileUploadHistoryFK] [uniqueidentifier] NOT NULL,
 			[TransactionId] [nvarchar](50) NOT NULL,
 			[Amount] [decimal] NOT NULL,
 			[CurrencyFK] [uniqueidentifier] NOT NULL, 
@@ -24,22 +24,22 @@ ELSE
     END
 GO
 
-IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_CATALOG = '2C2P' and TABLE_NAME = 'Currency')
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_CATALOG = '2C2P' and TABLE_NAME = 'Currencies')
 	BEGIN
-		CREATE TABLE [Currency](
+		CREATE TABLE [Currencies](
 			[Id] [uniqueidentifier] NOT NULL,
 			[Name] [nvarchar](150) NOT NULL,
 			[Code] [nvarchar](50) NOT NULL,
 			[IsActive] [bit] NOT NULL,
 			[CreateDate] [datetime] NULL,
-		 CONSTRAINT [PK_Currency] PRIMARY KEY CLUSTERED 
+		 CONSTRAINT [PK_Currencies] PRIMARY KEY CLUSTERED 
 		(
 			[Id] ASC
 		)) ON [PRIMARY]
 	END
 ELSE
     BEGIN
-        print 'Currency table already exists.';
+        print 'Currencies table already exists.';
     END
 GO
 
@@ -51,7 +51,7 @@ IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_CATALOG = '2C
 			[Status] [nvarchar](50) NOT NULL,
 			[IsActive] [bit] NOT NULL,
 			[CreateDate] [datetime] NULL,
-		CONSTRAINT [PK_Status] PRIMARY KEY CLUSTERED
+		CONSTRAINT [PK_StatusCodes] PRIMARY KEY CLUSTERED
 		(
 			[Id] ASC
 		)) ON [PRIMARY]
@@ -62,23 +62,49 @@ BEGIN
 END
 GO
 
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_CATALOG = '2C2P' and TABLE_NAME = 'FileUploadHistory')
+	BEGIN
+		CREATE TABLE [FileUploadHistory](
+			[Id] [uniqueidentifier] NOT NULL,
+			[FileName] [nvarchar](150) NOT NULL,
+			[IsActive] [bit] NOT NULL,
+			[CreateDate] [datetime] NULL,
+		CONSTRAINT [PK_FileUploadHistory] PRIMARY KEY CLUSTERED
+		(
+			[Id] ASC
+		)) ON [PRIMARY]
+	END
+ELSE
+BEGIN
+	print 'FileUploadHistory table already exists'
+END
+GO
+
 ALTER TABLE [Transactions] ADD  CONSTRAINT [DF_Transactions_Id]  DEFAULT (newid()) FOR [ID]
 GO
 ALTER TABLE [Transactions] ADD  CONSTRAINT [DF_Transactions_CreateDate]  DEFAULT (getdate()) FOR [CreateDate]
 GO
-ALTER TABLE [Currency] ADD  CONSTRAINT [DF_Currency_Id]  DEFAULT (newid()) FOR [ID]
+ALTER TABLE [Currencies] ADD  CONSTRAINT [DF_Currencies_Id]  DEFAULT (newid()) FOR [ID]
 GO
-ALTER TABLE [Currency] ADD  CONSTRAINT [DF_Currency_CreateDate]  DEFAULT (getdate()) FOR [CreateDate]
+ALTER TABLE [Currencies] ADD  CONSTRAINT [DF_Currencies_CreateDate]  DEFAULT (getdate()) FOR [CreateDate]
 GO
 ALTER TABLE [StatusCodes] ADD  CONSTRAINT [DF_StatusCodes_Id]  DEFAULT (newid()) FOR [ID]
 GO
 ALTER TABLE [StatusCodes] ADD  CONSTRAINT [DF_StatusCodes_CreateDate]  DEFAULT (getdate()) FOR [CreateDate]
 GO
+ALTER TABLE [FileUploadHistory] ADD  CONSTRAINT [DF_FileUploadHistory_Id]  DEFAULT (newid()) FOR [ID]
+GO
+ALTER TABLE [FileUploadHistory] ADD  CONSTRAINT [DF_FileUploadHistory_CreateDate]  DEFAULT (getdate()) FOR [CreateDate]
+GO
 
-ALTER TABLE [Transactions]  WITH CHECK ADD  CONSTRAINT [FK_Transactions_Currency] FOREIGN KEY([CurrencyFK])
-REFERENCES [Currency] ([Id])
+ALTER TABLE [Transactions]  WITH CHECK ADD  CONSTRAINT [FK_Transactions_Currencies] FOREIGN KEY([CurrencyFK])
+REFERENCES [Currencies] ([Id])
 GO
 
 ALTER TABLE [Transactions]  WITH CHECK ADD  CONSTRAINT [FK_Transactions_StatusCodes] FOREIGN KEY([StatusFK])
 REFERENCES [StatusCodes] ([Id])
+GO
+
+ALTER TABLE [Transactions]  WITH CHECK ADD  CONSTRAINT [FK_Transactions_FileUploadHistory] FOREIGN KEY([FileUploadHistoryFK])
+REFERENCES [FileUploadHistory] ([Id])
 GO

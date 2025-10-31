@@ -1,1 +1,37 @@
-<p>file-upload works!</p>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-6">
+            <div class="row">
+                <h4>Upload a File</h4>
+            </div>
+            <div class="row">
+                <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none;">
+                <button class="upload-btn" (click)="fileInput.click()">Select File</button>
+                @if (selectedFileName) {
+                    <div class="file-name">
+                        Selected: {{ selectedFileName }}
+                    </div>
+                }
+                @if (errorMessage) {
+                    <div class="error-message">
+                        {{ errorMessage }}
+                    </div>
+                }
+            </div>
+            <div class="row">
+                @if (selectedFileName && !errorMessage) {
+                    <div class="col-12 text-center">
+                        <button (click)="uploadFile()" [disabled]="isLoading">
+                            @if (!isLoading) {
+                                <span>Upload File</span>
+                            }
+                            @if (isLoading) {
+                                <span>Uploading...</span>
+                            }
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
