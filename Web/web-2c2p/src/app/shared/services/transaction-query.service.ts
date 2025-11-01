@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { map, Observable, ReplaySubject } from "rxjs";
+import { Observable } from "rxjs";
 import { TransactionQueryRequestModel } from "../models/transaction-query.model";
 
 
